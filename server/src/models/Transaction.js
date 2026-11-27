@@ -1,0 +1,3 @@
+import mongoose from 'mongoose';
+const schema=new mongoose.Schema({job:{type:mongoose.Schema.Types.ObjectId,ref:'Job',required:true,unique:true},customer:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true},provider:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true},grossAmount:{type:Number,required:true},platformCommission:{type:Number,required:true},customerFee:{type:Number,required:true},providerNet:{type:Number,required:true},currency:{type:String,default:'BDT'},status:{type:String,enum:['unpaid','pending_gateway','paid','refunded'],default:'unpaid'},gateway:{type:String,default:'not_configured'},gatewayReference:String},{timestamps:true});
+export default mongoose.model('Transaction',schema);
